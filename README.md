@@ -15,6 +15,9 @@
   <a href="https://discord.gg/qZMkwc89af">
     <img src="https://img.shields.io/badge/Soporte-Comunidad-2EA043?style=for-the-badge&logo=discord&logoColor=white" alt="Servidor de Soporte" />
   </a>
+  <a href="https://ko-fi.com/crizpybot/tiers">
+    <img src="https://img.shields.io/badge/Ko--fi-VIP%20%26%20Premium-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Ko-fi VIP y Premium" />
+  </a>
 </p>
 
 <p>
@@ -38,12 +41,13 @@
 
 | Métrica del Proyecto | Alcance |
 | --- | --- |
-| **Comandos Slash & Context** | **86** Slash Commands + **4** Context Menus (**90** comandos globales registrados) |
-| **Eventos de Discord** | **27** listeners reactivos (`messageCreate`, `voiceStateUpdate`, `guildMemberAdd`, etc.) |
-| **Interacciones Globales** | **11** manejadores persistentes (botones, select menus, modales, tickets DM) |
-| **Modelos de Datos** | **39** esquemas Mongoose con índices compuestos y colecciones TTL |
-| **Utilidades Core** | **32** módulos especializados (Canvas 2.0, `runtimeCache`, caché LRU de imágenes, voz, AutoMod, permisos) |
-| **Suite de Tests** | **51** pruebas unitarias nativas con `node:test` (11 suites) |
+| **Comandos Slash & Context** | **94** Slash Commands + **4** Context Menus (**98** comandos globales registrados) |
+| **Eventos de Discord** | **29** listeners reactivos (`messageCreate`, `guildAuditLogEntryCreate`, `autoModerationActionExecution`, `voiceStateUpdate`, etc.) |
+| **Handlers & Jobs** | **7** handlers de mensajes + **8** cron jobs (`ticketsCron`, `growthAndStatsCron`, etc.) |
+| **Interacciones Globales** | **12** manejadores persistentes (tickets, apelaciones, botones, select menus, modales, tickets DM) |
+| **Modelos de Datos** | **44** esquemas Mongoose con índices compuestos y colecciones TTL |
+| **Utilidades Core** | **39** módulos especializados (Canvas 2.0, `runtimeCache`, LRU, voz, AutoMod Next-Gen, webhooks Ko-fi) |
+| **Suite de Tests** | **78** pruebas unitarias nativas con `node:test` (12 archivos de test) |
 
 ---
 
@@ -53,6 +57,7 @@
 - **Directorio oficial:** [Discord Application Directory](https://discord.com/application-directory/1521995464029769808)
 - **Top.gg:** [Ficha del Bot](https://top.gg/bot/1521995464029769808) · [Votar cada 12h](https://top.gg/bot/1521995464029769808/vote)
 - **Comunidad y soporte:** [Servidor oficial de Discord](https://discord.gg/qZMkwc89af)
+- **Pase VIP & CriZpy Premium:** [Tienda en Ko-fi (`tiers`)](https://ko-fi.com/crizpybot/tiers) · [Packs 3M/1A (`shop`)](https://ko-fi.com/crizpybot/shop)
 
 ---
 
@@ -66,7 +71,7 @@
 flowchart TB
     subgraph EXT["1. Entrada y Eventos Externos"]
         GW["Discord Gateway (discord.js v14)"]
-        EXP["Express Webhook + Top.gg AutoPoster"]
+        EXP["Express Webhooks (Ko-fi + Cloudflare Tunnel) + Top.gg"]
         CRON["Cron Scheduler (node-cron)"]
     end
 
@@ -79,16 +84,16 @@ flowchart TB
     end
 
     subgraph DOM["3. Módulos de Dominio"]
-        MOD["Moderación & AutoMod (Anti-Crosspost)"]
-        TKT["Tickets (Private Threads + HTML)"]
-        ECO["Economía, Duelos PvP & Casino"]
-        LVL["Niveles, Voz, TempVoice & Social"]
-        CNV["Motor Canvas 2.0 (@napi-rs/canvas)"]
+        MOD["Moderación 2.0 & AutoMod Next-Gen (Sync Nativo)"]
+        TKT["Tickets Pro 2.0 (Private Threads + HTML)"]
+        ECO["Economía, Lotería, Inventario, Duelos & Casino (Minas)"]
+        LVL["Niveles, Contadores, Voz, TempVoice & Wrapped"]
+        CNV["Motor Canvas 2.0 (@napi-rs/canvas) + Components v2"]
     end
 
     subgraph INFRA["4. Persistencia y Producción"]
         MDB[("MongoDB Atlas\nmaxPoolSize: 20 + Índices")]
-        VPS["Oracle Cloud Ubuntu VPS\nPM2 + systemd + 1 GB Swap"]
+        VPS["Oracle Cloud Ubuntu VPS\nPM2 + systemd + cloudflared"]
     end
 
     GW --> RTR --> GUARD
@@ -110,13 +115,15 @@ crizpy-bot/
 ├── deploy-guild.js          # Registro rápido en servidor de pruebas
 ├── scripts/                 # Healthcheck y respaldo automatizado de MongoDB
 ├── src/
-│   ├── commands/            # 86 Slash Commands organizados por dominio
+│   ├── commands/            # 94 Slash Commands organizados por dominio
 │   ├── contextMenus/        # 4 Context Menus nativos de Discord
-│   ├── events/              # 27 listeners del Gateway de Discord
-│   ├── interactions/        # 11 manejadores globales (tickets, ayuda, tienda, embeds, roles, DM)
-│   ├── models/              # 39 esquemas e índices compuestos en Mongoose
-│   └── utils/               # 32 utilidades (Canvas 2.0, runtimeCache, LRU, voz, AutoMod, permisos)
-└── test/                    # 51 pruebas unitarias (11 suites) con node:test
+│   ├── events/              # 29 listeners del Gateway (incl. AuditLog en tiempo real)
+│   ├── handlers/            # 7 handlers modulares de messageCreate
+│   ├── interactions/        # 12 manejadores globales (tickets, apelaciones, ayuda, tienda, embeds, roles, DM)
+│   ├── jobs/                # 8 cron jobs (expiraciones VIP/Premium, tickets 24h, contadores, Wrapped)
+│   ├── models/              # 44 esquemas e índices compuestos en Mongoose
+│   └── utils/               # 39 utilidades (Canvas 2.0, runtimeCache, AutoMod Next-Gen, Ko-fi webhook)
+└── test/                    # 78 pruebas unitarias (12 archivos) con node:test
 ```
 
 ---
@@ -166,7 +173,7 @@ Las siguientes imágenes fueron renderizadas con los generadores reales de `CriZ
 | ![Preview Caja Legendaria Canvas](./assets/preview-crate.png) | ![Preview Bola 8 Canvas](./assets/preview-8ball.png) |
 | **Gradiente radial, rareza dinámica y auto-escalado tipográfico** | **Esfera 3D, ventana neón y respuesta con wrapping automático** |
 
-Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/info` (3 pestañas interactivas), `/perfil`, `/rank`, `/economia` (`balance`, `trabajar`, `pagar`, `tienda`), `/crimen`, `/robar`, `/duelo`, `/casarse`, `/matrimonio`, `/ship`, `/confesar`, `/recordatorio`, `/misiones`, `/reputacion`, `/sorteo` (ganador VIP), `/cumpleaños`, `/top` y `/casino` (Blackjack, Ruleta, Tragamonedas, Moneda).
+Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/info` (3 pestañas interactivas), `/stats` (Canvas + Components v2), `/resumen-semanal` (CriZpy Wrapped), `/perfil` (insignias dinámicas incl. **VIP** / **PREMIUM**), `/rank`, `/economia` (`balance`, `trabajar`, `pagar`, `tienda`), `/crimen`, `/robar`, `/duelo`, `/casarse`, `/matrimonio`, `/ship`, `/confesar`, `/recordatorio`, `/misiones`, `/reputacion`, `/sorteo` (ganador VIP), `/cumpleaños`, `/top` y `/casino` (Blackjack, Minas 4x5, Ruleta, Tragamonedas, Moneda).
 
 ---
 
@@ -174,12 +181,12 @@ Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/
 
 | Dominio | Funcionalidades Destacadas |
 | --- | --- |
-| **Moderación & AutoMod** | `ban`, `softban`, `kick`, `timeout`, `warn`, `purge`, `autopurge`, `lock`, `slowmode`, `raidmode`, `modlog` y `serverlogs`. Detector **Anti-Crosspost** contra cuentas comprometidas (`>=3` canales en `<15s`), filtros con `safe-regex` anti-ReDoS y escáner `/diagnostico` de permisos. |
-| **Tickets en Hilos Privados** | Paneles configurables (`/ticket panel`) que abren **Private Threads** en el canal, soporte por **DM directo** al bot (`Ticket-MD`), sistema de reclamo (`claim`) y exportación automática de transcripciones HTML (`discord-html-transcripts`). |
-| **Economía, Casino & Duelos** | Cartera, racha diaria con ventana de `48h` y Cajas Sorpresa cada 7 días, tienda con roles, `/duelo` PvP 1v1 por turnos con botones, misiones diarias RPG y `/casino` (Blackjack, Ruleta, Tragamonedas, Moneda). |
-| **Niveles, Voz & TempVoice** | XP por chat con alertas configurables, roles automáticos por nivel (modos `stack` y `replace`), tracking de horas en voz excluyendo AFK/deaf/bots (`/top voz`), canales de voz temporales privados (`/tempvoice`) y `/voicerole`. |
-| **Comunidad & Utilidad** | `/starboard` con caché anti-duplicados, `/highlight` por DM, canales solo-multimedia (`/multimedia`), `/recordatorio` con botón de listo y auto-snooze, `/sorteo`, `/confesar`, `/cumpleaños`, `/casarse`, `/encuesta`, `/formulario` y constructor visual de embeds. |
-| **Modelo Freemium** | Control centralizado (`requirePremium` con caché de 5 min) y cuotas diarias (`DailyUsage`), desbloqueando límites expandidos (Top 100, 15 roles de nivel, apuestas sin tope, Canvas personalizados) y recompensas de **Premium-Lite** al votar en Top.gg. |
+| **Moderación 2.0 & AutoMod Next-Gen** | Audit Log en tiempo real (`guildAuditLogEntryCreate` con atribución exacta en voz y Anti-Nuke), soporte de `Message Forwarding / Snapshots`, `/ban` (forceban + botón apelación), `/unban`, `/bans` (`masivo` con `bulkBan`), `/apelaciones` ⭐, `/raidmode` con Incident Actions nativo, `/caso` (`buscar`, `stats-staff` ⭐), y AutoMod Next-Gen (`blockforwarded`, `antiscam`, `antialt`, `profileguard`, `strikes`, `sync-nativo` ⭐). |
+| **Tickets Pro 2.0** | Paneles en **Private Threads** con categorías por menú, modal previo, soporte por **DM directo** (`Ticket-MD`), reclamo (`claim`), encuesta de satisfacción 1–5⭐ integrada a `/caso stats-staff`, transcripción HTML automática (`discord-html-transcripts`) tanto en cierre manual como en auto-cierre 24h (archivando hilos en vez de borrarlos), y botón **`⏸️ Quitar Auto-Cierre`** para staff. |
+| **Economía, Casino & Duelos** | Cartera, racha diaria `48h` + Cajas Sorpresa, `/loteria` (alimentada por impuesto bancario 10% gratis y fianzas), `/inventario` (Escudo Anti-Robo y Amuleto de Suerte), tienda con roles, `/duelo` PvP 1v1, misiones RPG y `/casino` (Blackjack, **Minas 4x5**, Ruleta, Tragamonedas, Moneda). |
+| **Niveles, Voz & Crecimiento** | XP con multiplicadores por rol/canal y doble XP fin de semana ⭐, roles por nivel (`stack`/`replace`), tracking de voz (`/top voz`), `/contadores-servidor` en vivo ⭐, `/resumen-semanal` (CriZpy Wrapped dominical en Canvas) ⭐, `/tempvoice` y `/voicerole`. |
+| **Comunidad & Utilidad** | `/starboard`, `/highlight`, `/multimedia`, `/recordatorio`, `/sorteo`, `/confesar`, `/cumpleaños`, `/casarse`, `/encuesta` nativa (`PollBuilder`), `/tag`, `/formulario` y constructor visual de embeds. |
+| **Planes VIP & Premium + Ko-fi** | Modelo dual: **Pase VIP (usuario, `$1.99/mes`)** válido en todos los servidores + **CriZpy Premium (servidor, `$2.99/mes` fundador)** + prueba gratis de **72h** (`/premium prueba`, auto-expiración cada 30m). Cobro automático vía **Ko-fi** (mensuales + packs 3M/1A) con webhook verificado (`timingSafeEqual`, idempotencia en MongoDB) expuesto por **Cloudflare Tunnel**. |
 
 ---
 
@@ -202,7 +209,7 @@ Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/
 | **Discord API** | `discord.js` ^14.26.4 |
 | **Base de Datos** | MongoDB Atlas + `mongoose` ^9.7.3 |
 | **Gráficos 2D** | `@napi-rs/canvas` ^1.0.2 |
-| **Webhooks / HTTP** | `express` ^5.2.1, `@top-gg/sdk`, `topgg-autoposter` |
+| **Webhooks / HTTP** | `express` ^5.2.1, Ko-fi Webhooks (Cloudflare Tunnel), `@top-gg/sdk`, `topgg-autoposter` |
 | **Programación & Seguridad** | `node-cron`, `safe-regex`, `ms`, `dotenv` |
 | **Transcripciones** | `discord-html-transcripts` |
 | **Testing** | `node:test` (suite unitaria nativa) |
