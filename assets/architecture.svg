@@ -65,7 +65,7 @@
 
   <!-- Layer 3: Domain Modules -->
   <rect x="44" y="384" width="1112" height="114" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
-  <text x="64" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFA657" letter-spacing="0.8">CAPA 3 · DOMINIOS FUNCIONALES (86 COMANDOS / 27 EVENTOS / 8 INTERACCIONES)</text>
+  <text x="64" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFA657" letter-spacing="0.8">CAPA 3 · DOMINIOS FUNCIONALES (100 COMANDOS / 29 EVENTOS / 12 INTERACCIONES)</text>
 
   <rect x="64" y="422" width="206" height="62" rx="8" fill="#1F242D" stroke="#F85149" stroke-width="1.2"/>
   <text x="167" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Moderación &amp; AutoMod</text>

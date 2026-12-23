@@ -42,13 +42,13 @@
   <!-- Stat Pills -->
   <g font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
     <rect x="64" y="222" width="175" height="40" rx="10" fill="#161B22" stroke="#5865F2" stroke-opacity="0.7" stroke-width="1.5"/>
-    <text x="151" y="247" text-anchor="middle" fill="#D2A8FF">85+ Slash Commands</text>
+    <text x="151" y="247" text-anchor="middle" fill="#D2A8FF">100 Comandos</text>
 
     <rect x="255" y="222" width="155" height="40" rx="10" fill="#161B22" stroke="#2EA043" stroke-opacity="0.7" stroke-width="1.5"/>
-    <text x="332" y="247" text-anchor="middle" fill="#7EE787">27 Event Listeners</text>
+    <text x="332" y="247" text-anchor="middle" fill="#7EE787">29 Event Listeners</text>
 
     <rect x="426" y="222" width="175" height="40" rx="10" fill="#161B22" stroke="#00D4FF" stroke-opacity="0.65" stroke-width="1.5"/>
-    <text x="513" y="247" text-anchor="middle" fill="#79C0FF">39 Modelos MongoDB</text>
+    <text x="513" y="247" text-anchor="middle" fill="#79C0FF">44 Modelos MongoDB</text>
 
     <rect x="617" y="222" width="185" height="40" rx="10" fill="#161B22" stroke="#F78166" stroke-opacity="0.7" stroke-width="1.5"/>
     <text x="709" y="247" text-anchor="middle" fill="#FFA657">@napi-rs/canvas 2D</text>
