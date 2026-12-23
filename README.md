@@ -41,13 +41,13 @@
 
 | Métrica del Proyecto | Alcance |
 | --- | --- |
-| **Comandos Slash & Context** | **94** Slash Commands + **4** Context Menus (**98** comandos globales registrados) |
+| **Comandos Slash & Context** | **96** Slash Commands + **4** Context Menus (**100** comandos globales registrados) |
 | **Eventos de Discord** | **29** listeners reactivos (`messageCreate`, `guildAuditLogEntryCreate`, `autoModerationActionExecution`, `voiceStateUpdate`, etc.) |
 | **Handlers & Jobs** | **7** handlers de mensajes + **8** cron jobs (`ticketsCron`, `growthAndStatsCron`, etc.) |
 | **Interacciones Globales** | **12** manejadores persistentes (tickets, apelaciones, botones, select menus, modales, tickets DM) |
 | **Modelos de Datos** | **44** esquemas Mongoose con índices compuestos y colecciones TTL |
 | **Utilidades Core** | **39** módulos especializados (Canvas 2.0, `runtimeCache`, LRU, voz, AutoMod Next-Gen, webhooks Ko-fi) |
-| **Suite de Tests** | **78** pruebas unitarias nativas con `node:test` (12 archivos de test) |
+| **Suite de Tests** | **81** pruebas unitarias nativas con `node:test` (13 archivos de test) |
 
 ---
 
@@ -115,7 +115,7 @@ crizpy-bot/
 ├── deploy-guild.js          # Registro rápido en servidor de pruebas
 ├── scripts/                 # Healthcheck y respaldo automatizado de MongoDB
 ├── src/
-│   ├── commands/            # 94 Slash Commands organizados por dominio
+│   ├── commands/            # 96 Slash Commands organizados por dominio
 │   ├── contextMenus/        # 4 Context Menus nativos de Discord
 │   ├── events/              # 29 listeners del Gateway (incl. AuditLog en tiempo real)
 │   ├── handlers/            # 7 handlers modulares de messageCreate
@@ -123,7 +123,7 @@ crizpy-bot/
 │   ├── jobs/                # 8 cron jobs (expiraciones VIP/Premium, tickets 24h, contadores, Wrapped)
 │   ├── models/              # 44 esquemas e índices compuestos en Mongoose
 │   └── utils/               # 39 utilidades (Canvas 2.0, runtimeCache, AutoMod Next-Gen, Ko-fi webhook)
-└── test/                    # 78 pruebas unitarias (12 archivos) con node:test
+└── test/                    # 81 pruebas unitarias (13 archivos) con node:test
 ```
 
 ---
@@ -186,7 +186,7 @@ Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/
 | **Economía, Casino & Duelos** | Cartera, racha diaria `48h` + Cajas Sorpresa, `/loteria` (alimentada por impuesto bancario 10% gratis y fianzas), `/inventario` (Escudo Anti-Robo y Amuleto de Suerte), tienda con roles, `/duelo` PvP 1v1, misiones RPG y `/casino` (Blackjack, **Minas 4x5**, Ruleta, Tragamonedas, Moneda). |
 | **Niveles, Voz & Crecimiento** | XP con multiplicadores por rol/canal y doble XP fin de semana ⭐, roles por nivel (`stack`/`replace`), tracking de voz (`/top voz`), `/contadores-servidor` en vivo ⭐, `/resumen-semanal` (CriZpy Wrapped dominical en Canvas) ⭐, `/tempvoice` y `/voicerole`. |
 | **Comunidad & Utilidad** | `/starboard`, `/highlight`, `/multimedia`, `/recordatorio`, `/sorteo`, `/confesar`, `/cumpleaños`, `/casarse`, `/encuesta` nativa (`PollBuilder`), `/tag`, `/formulario` y constructor visual de embeds. |
-| **Planes VIP & Premium + Ko-fi** | Modelo dual: **Pase VIP (usuario, `$1.99/mes`)** válido en todos los servidores + **CriZpy Premium (servidor, `$2.99/mes` fundador)** + prueba gratis de **72h** (`/premium prueba`, auto-expiración cada 30m). Cobro automático vía **Ko-fi** (mensuales + packs 3M/1A) con webhook verificado (`timingSafeEqual`, idempotencia en MongoDB) expuesto por **Cloudflare Tunnel**. |
+| **Planes VIP & Premium + Ko-fi** | Modelo dual: **Pase VIP (usuario, `$1.99/mes`)** válido en todos los servidores + **CriZpy Premium (servidor, `$2.99/mes` fundador)** + pruebas gratis de **72h** (`/vip prueba` global y `/premium prueba` sin mínimo de miembros, auto-expiración exacta + DMs). Cobro automático vía **Ko-fi** (mensuales + packs 3M/1A), `/reclamar <txId>` para pagos pendientes, y webhook verificado (`timingSafeEqual`, idempotencia en MongoDB) expuesto por **Cloudflare Tunnel**. |
 
 ---
 
