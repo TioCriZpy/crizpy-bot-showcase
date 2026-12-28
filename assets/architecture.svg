@@ -65,7 +65,7 @@
 
   <!-- Layer 3: Domain Modules -->
   <rect x="44" y="384" width="1112" height="114" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
-  <text x="64" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFA657" letter-spacing="0.8">CAPA 3 · DOMINIOS FUNCIONALES (100 COMANDOS / 29 EVENTOS / 12 INTERACCIONES)</text>
+  <text x="64" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFA657" letter-spacing="0.8">CAPA 3 · DOMINIOS FUNCIONALES (63 COMANDOS / 30 EVENTOS / 14 INTERACCIONES)</text>
 
   <rect x="64" y="422" width="206" height="62" rx="8" fill="#1F242D" stroke="#F85149" stroke-width="1.2"/>
   <text x="167" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Moderación &amp; AutoMod</text>
@@ -99,7 +99,7 @@
   <!-- Layer 4: Persistence & Hosting -->
   <rect x="44" y="532" width="544" height="82" rx="12" fill="#132219" stroke="#2EA043" stroke-width="1.5"/>
   <text x="316" y="560" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#7EE787">MongoDB Atlas (Mongoose v9)</text>
-  <text x="316" y="582" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#A5D6A7">39 Modelos · Índices compuestos · maxPoolSize: 50 · IPv4 forzado</text>
+  <text x="316" y="582" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#A5D6A7">53 Modelos · Índices compuestos · maxPoolSize: 20 · IPv4 forzado</text>
   <text x="316" y="600" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7EE787">Operaciones atómicas ($inc / $set / $push / bulkWrite)</text>
 
   <rect x="612" y="532" width="544" height="82" rx="12" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>

@@ -41,13 +41,13 @@
 
 | Métrica del Proyecto | Alcance |
 | --- | --- |
-| **Comandos Slash & Context** | **96** Slash Commands + **4** Context Menus (**100** comandos globales registrados) |
-| **Eventos de Discord** | **29** listeners reactivos (`messageCreate`, `guildAuditLogEntryCreate`, `autoModerationActionExecution`, `voiceStateUpdate`, etc.) |
-| **Handlers & Jobs** | **7** handlers de mensajes + **8** cron jobs (`ticketsCron`, `growthAndStatsCron`, etc.) |
-| **Interacciones Globales** | **12** manejadores persistentes (tickets, apelaciones, botones, select menus, modales, tickets DM) |
-| **Modelos de Datos** | **44** esquemas Mongoose con índices compuestos y colecciones TTL |
-| **Utilidades Core** | **39** módulos especializados (Canvas 2.0, `runtimeCache`, LRU, voz, AutoMod Next-Gen, webhooks Ko-fi) |
-| **Suite de Tests** | **81** pruebas unitarias nativas con `node:test` (13 archivos de test) |
+| **Comandos Slash & Context** | **59** Slash Commands consolidados (`58` módulos internos) + **4** Context Menus (**63/100** slots globales, `37` libres) |
+| **Eventos de Discord** | **30** listeners reactivos (`messageCreate`, `guildAuditLogEntryCreate`, `autoModerationActionExecution`, `guildBanAdd`, `guildDelete`, etc.) |
+| **Handlers & Jobs** | **8** handlers modulares + **10** cron jobs (`streamAlertsCron`, `freeGamesCron`, `ticketsCron`, `growthAndStatsCron`, etc.) |
+| **Interacciones Globales** | **14** manejadores persistentes (tickets, apelaciones, drama, sugerencias, recordatorios, botones, menús, modales, DM) |
+| **Modelos de Datos** | **53** esquemas Mongoose con índices compuestos y colecciones TTL |
+| **Utilidades Core** | **42** módulos especializados (Canvas 2.0, `subcommandProxy`, `roleSafety`, `runtimeCache`, AutoMod 3.0, Ko-fi) |
+| **Suite de Tests** | **102** pruebas unitarias nativas con `node:test` (16 archivos, 26 suites) |
 
 ---
 
@@ -115,15 +115,16 @@ crizpy-bot/
 ├── deploy-guild.js          # Registro rápido en servidor de pruebas
 ├── scripts/                 # Healthcheck y respaldo automatizado de MongoDB
 ├── src/
-│   ├── commands/            # 96 Slash Commands organizados por dominio
+│   ├── commands/            # 59 Slash Commands consolidados (63/100 slots globales)
+│   │   └── _modules/        # 58 módulos internos enrutados vía subcommandProxy.js
 │   ├── contextMenus/        # 4 Context Menus nativos de Discord
-│   ├── events/              # 29 listeners del Gateway (incl. AuditLog en tiempo real)
-│   ├── handlers/            # 7 handlers modulares de messageCreate
-│   ├── interactions/        # 12 manejadores globales (tickets, apelaciones, ayuda, tienda, embeds, roles, DM)
-│   ├── jobs/                # 8 cron jobs (expiraciones VIP/Premium, tickets 24h, contadores, Wrapped)
-│   ├── models/              # 44 esquemas e índices compuestos en Mongoose
-│   └── utils/               # 39 utilidades (Canvas 2.0, runtimeCache, AutoMod Next-Gen, Ko-fi webhook)
-└── test/                    # 81 pruebas unitarias (13 archivos) con node:test
+│   ├── events/              # 30 listeners del Gateway (incl. AuditLog en tiempo real y guildDelete)
+│   ├── handlers/            # 8 handlers modulares (messageCreate + roleTriggers)
+│   ├── interactions/        # 14 manejadores globales (tickets, apelaciones, drama, sugerencias, ayuda, embeds, roles, DM)
+│   ├── jobs/                # 10 cron jobs (alertas YT/Twitch, juegos gratis, VIP/Premium, tickets 24h, contadores, Wrapped)
+│   ├── models/              # 53 esquemas e índices compuestos en Mongoose
+│   └── utils/               # 42 utilidades (Canvas 2.0, roleSafety, commandControl, runtimeCache, AutoMod 3.0, Ko-fi)
+└── test/                    # 102 pruebas unitarias (16 archivos, 26 suites) con node:test
 ```
 
 ---
@@ -181,11 +182,12 @@ Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/
 
 | Dominio | Funcionalidades Destacadas |
 | --- | --- |
-| **Moderación 2.0 & AutoMod Next-Gen** | Audit Log en tiempo real (`guildAuditLogEntryCreate` con atribución exacta en voz y Anti-Nuke), soporte de `Message Forwarding / Snapshots`, `/ban` (forceban + botón apelación), `/unban`, `/bans` (`masivo` con `bulkBan`), `/apelaciones` ⭐, `/raidmode` con Incident Actions nativo, `/caso` (`buscar`, `stats-staff` ⭐), y AutoMod Next-Gen (`blockforwarded`, `antiscam`, `antialt`, `profileguard`, `strikes`, `sync-nativo` ⭐). |
+| **Moderación 2.0 & AutoMod 3.0** | Audit Log en tiempo real (`guildAuditLogEntryCreate` + voz + Anti-Nuke), `Message Forwarding / Snapshots`, `/ban` (forceban + apelación), `/bans masivo`, `/tempmute` **HardMute** ⭐, `/apelaciones` ⭐, `/raidmode`, `/caso` (notas + exportar `.txt` ⭐ + `stats-staff`), `/logs server-aio` ⭐, Honeypot (1/3 ⭐), Drama Channel ⭐ (`defer` con botones), `sin-rol`, Archivos Seguros, Anti-Crosspost/Scam/Alt, Guardia de Perfiles, Strikes y `sync-nativo` ⭐. |
+| **Roles & Reaction Roles 2.0** | Candado global `roleSafety.js` anti-escalada, `/reactionroles` (`normal/unique/verify/binding/limit`, whitelist/blacklist, `cupo` ⭐, `duracion_temporal` ⭐, 25/1,000 ⭐), `/roles` (`personalizado +A -B`, `diagnosticar`, `autorole delay` ⭐, `masivo` ⭐, `sticky`, `voz`). |
 | **Tickets Pro 2.0** | Paneles en **Private Threads** con categorías por menú, modal previo, soporte por **DM directo** (`Ticket-MD`), reclamo (`claim`), encuesta de satisfacción 1–5⭐ integrada a `/caso stats-staff`, transcripción HTML automática (`discord-html-transcripts`) tanto en cierre manual como en auto-cierre 24h (archivando hilos en vez de borrarlos), y botón **`⏸️ Quitar Auto-Cierre`** para staff. |
 | **Economía, Casino & Duelos** | Cartera, racha diaria `48h` + Cajas Sorpresa, `/loteria` (alimentada por impuesto bancario 10% gratis y fianzas), `/inventario` (Escudo Anti-Robo y Amuleto de Suerte), tienda con roles, `/duelo` PvP 1v1, misiones RPG y `/casino` (Blackjack, **Minas 4x5**, Ruleta, Tragamonedas, Moneda). |
 | **Niveles, Voz & Crecimiento** | XP con multiplicadores por rol/canal y doble XP fin de semana ⭐, roles por nivel (`stack`/`replace`), tracking de voz (`/top voz`), `/contadores-servidor` en vivo ⭐, `/resumen-semanal` (CriZpy Wrapped dominical en Canvas) ⭐, `/tempvoice` y `/voicerole`. |
-| **Comunidad & Utilidad** | `/starboard`, `/highlight`, `/multimedia`, `/recordatorio`, `/sorteo`, `/confesar`, `/cumpleaños`, `/casarse`, `/encuesta` nativa (`PollBuilder`), `/tag`, `/formulario` y constructor visual de embeds. |
+| **Alertas & Comunidad** | **`/alertas`** (YouTube con fallback `/videos` sin API key + **Twitch Helix API**, 1/1 gratis · 15/5 ⭐), `/anuncio juegos-gratis` (Epic gratis / Steam ⭐), `/saludos` (Canvas + **`baneo`** público), `/autorespuesta` (Triggers 2.0 `regex` + **`rol-*`**), `/starboard` (`ignorar`, `top`, `aleatorio`, `autostar` ⭐), `/tag` Pro (`alias`, `compartir` `CRZ-XXXXXX`/`importar` ⭐), `/canal temporal-*` ⭐, `/anuncio constructor-*` (JSON Discohook/extraer/editar ⭐), `/emoji robar`, `/meme [busqueda]`, `/highlight`, `/recordatorio` (suscripción + repetir), `/sugerencia` 2.0, `/encuesta` nativa y `/stats personalizar` ⭐. |
 | **Planes VIP & Premium + Ko-fi** | Modelo dual: **Pase VIP (usuario, `$1.99/mes`)** válido en todos los servidores + **CriZpy Premium (servidor, `$2.99/mes` fundador)** + pruebas gratis de **72h** (`/vip prueba` global y `/premium prueba` sin mínimo de miembros, auto-expiración exacta + DMs). Cobro automático vía **Ko-fi** (mensuales + packs 3M/1A), `/reclamar <txId>` para pagos pendientes, y webhook verificado (`timingSafeEqual`, idempotencia en MongoDB) expuesto por **Cloudflare Tunnel**. |
 
 ---
