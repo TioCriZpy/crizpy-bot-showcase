@@ -46,8 +46,8 @@
 | **Handlers & Jobs** | **8** handlers modulares + **10** cron jobs (`streamAlertsCron`, `freeGamesCron`, `ticketsCron`, `growthAndStatsCron`, etc.) |
 | **Interacciones Globales** | **14** manejadores persistentes (tickets, apelaciones, drama, sugerencias, recordatorios, botones, menús, modales, DM) |
 | **Modelos de Datos** | **53** esquemas Mongoose con índices compuestos y colecciones TTL |
-| **Utilidades Core** | **42** módulos especializados (Canvas 2.0, `subcommandProxy`, `roleSafety`, `runtimeCache`, AutoMod 3.0, Ko-fi) |
-| **Suite de Tests** | **102** pruebas unitarias nativas con `node:test` (16 archivos, 26 suites) |
+| **Utilidades Core** | **43** módulos especializados (Canvas 2.0, `subcommandProxy`, `roleSafety`, `auditLogHelper`, `permissionNotifier` con DM, `runtimeCache`, AutoMod 3.0, Ko-fi) |
+| **Suite de Tests** | **107** pruebas unitarias nativas con `node:test` (17 archivos, 27 suites) |
 
 ---
 
@@ -123,8 +123,8 @@ crizpy-bot/
 │   ├── interactions/        # 14 manejadores globales (tickets, apelaciones, drama, sugerencias, ayuda, embeds, roles, DM)
 │   ├── jobs/                # 10 cron jobs (alertas YT/Twitch, juegos gratis, VIP/Premium, tickets 24h, contadores, Wrapped)
 │   ├── models/              # 53 esquemas e índices compuestos en Mongoose
-│   └── utils/               # 42 utilidades (Canvas 2.0, roleSafety, commandControl, runtimeCache, AutoMod 3.0, Ko-fi)
-└── test/                    # 102 pruebas unitarias (16 archivos, 26 suites) con node:test
+│   └── utils/               # 43 utilidades (Canvas 2.0, roleSafety, commandControl, auditLogHelper, permissionNotifier, runtimeCache, AutoMod 3.0, Ko-fi)
+└── test/                    # 107 pruebas unitarias (17 archivos, 27 suites) con node:test
 ```
 
 ---
@@ -199,7 +199,7 @@ Además de estos generadores, el bot produce en vivo tarjetas Canvas 2.0 para `/
 - **Caché Unificada en RAM (`runtimeCache.js` + Fast-Path de Misiones):** Cachea en memoria (incluyendo resultados vacíos `null`) las consultas frecuentes de `StickyMessage`, `ReactionRole`, `TempVoice`, `VoiceRole`, `ServerLog` y `Guild` con invalidación inmediata al modificar ajustes desde comandos, reduciendo drásticamente las lecturas a MongoDB Atlas en eventos de chat, voz y reacciones.
 - **Control estricto de memoria (VPS 1 GB RAM):** Sweepers de Discord.js cada 1 hora, limpieza de cachés TTL cada 5 minutos, remoción del intent innecesario `GuildPresences`, Swap de `1 GB` y reinicio programado con `pm2`.
 - **Temporizadores sin overflow:** Migración de `setTimeout` largos (vulnerables al límite de 32 bits / >24 días) a `node-cron` persistente en MongoDB para `TempBan` y recordatorios.
-- **Observabilidad:** Captura global de `unhandledRejection` / `uncaughtException` con reporte directo al canal de error-logs, además de métricas de rendimiento en vivo (`!rendimiento`).
+- **Observabilidad y Resiliencia de Permisos:** Captura global de `unhandledRejection` / `uncaughtException` con reporte directo al canal de error-logs, guardia `safeFetchAuditLog()` para evitar spam `50013` sin `ViewAuditLog`, respuestas claras ante `50001`/`50013` y avisos automáticos con **fallback por DM al dueño** (botón de re-autorización), además de métricas en vivo (`!rendimiento`).
 
 ---
 
