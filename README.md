@@ -3,7 +3,7 @@
 ![CriZpy-Bot Banner](./assets/banner.svg)
 
 <p>
-  <a href="https://discord.com/oauth2/authorize?client_id=1521995464029769808">
+  <a href="https://discord.com/oauth2/authorize?client_id=1521995464029769808&permissions=1461655694582&scope=bot%20applications.commands">
     <img src="https://img.shields.io/badge/Invitar%20Bot-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Invitar Bot" />
   </a>
   <a href="https://discord.com/application-directory/1521995464029769808">
@@ -53,7 +53,7 @@
 
 ## Enlaces del Bot
 
-- **Invitar a tu servidor:** [Agregar CriZpy-Bot a Discord](https://discord.com/oauth2/authorize?client_id=1521995464029769808)
+- **Invitar a tu servidor:** [Agregar CriZpy-Bot a Discord](https://discord.com/oauth2/authorize?client_id=1521995464029769808&permissions=1461655694582&scope=bot%20applications.commands)
 - **Directorio oficial:** [Discord Application Directory](https://discord.com/application-directory/1521995464029769808)
 - **Top.gg:** [Ficha del Bot](https://top.gg/bot/1521995464029769808) · [Votar cada 12h](https://top.gg/bot/1521995464029769808/vote)
 - **Comunidad y soporte:** [Servidor oficial de Discord](https://discord.gg/qZMkwc89af)
